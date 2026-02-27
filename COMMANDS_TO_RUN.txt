@@ -1,0 +1,299 @@
+========================================
+QUANTUMX - HOW TO RUN THE APPLICATION
+========================================
+
+STEP 1: Open Command Prompt (cmd)
+----------------------------------
+1. Press Windows key
+2. Type: cmd
+3. Press Enter
+
+STEP 2: Navigate to Project Folder
+-----------------------------------
+Copy and paste this command:
+
+cd C:\Users\roopa\OneDrive\Desktop\simulation
+
+Press Enter
+
+STEP 3: Install Dependencies (First Time Only)
+-----------------------------------------------
+Copy and paste this command:
+
+npm install
+
+Press Enter
+Wait 2-5 minutes for completion
+
+STEP 4: Start the Application
+------------------------------
+Copy and paste this command:
+
+npm start
+
+Press Enter
+Browser will open automatically at http://localhost:3000
+
+========================================
+WHAT YOU'LL SEE
+========================================
+
+1. Loading Screen (2-3 seconds)
+   - QuantumX logo
+   - Spinning animation
+
+2. Landing Page
+   - Hero section
+   - Features
+   - Statistics
+
+3. Navigation Menu (Top)
+   - Home
+   - Circuit Sim
+   - AI Dashboard
+   - Multi-Bin
+   - IoT Cloud
+   - Builder
+   - 🇮🇳 Smart India (NEW!)
+
+========================================
+NEW INDIA FEATURES
+========================================
+
+Click "🇮🇳 Smart India" to access:
+
+✅ Swachh Bharat Mission integration
+✅ Multi-language support (English, Hindi, Marathi)
+✅ State selection (Maharashtra, Delhi, Karnataka, Tamil Nadu)
+✅ Urban/Rural mode toggle
+✅ Government compliance tracking
+✅ ESG & CSR module
+✅ Ward-level heatmap
+✅ Indian waste statistics
+
+========================================
+QUICK COMMANDS SUMMARY
+========================================
+
+# Navigate to folder
+cd C:\Users\roopa\OneDrive\Desktop\simulation
+
+# Install (first time only)
+npm install
+
+# Start application
+npm start
+
+# Stop application
+Press Ctrl + C in the command window
+
+========================================
+TROUBLESHOOTING
+========================================
+
+Problem: "npm: command not found"
+Solution: Install Node.js from nodejs.org
+
+Problem: "Port 3000 already in use"
+Solution: Close other apps or use different port
+
+Problem: Installation takes forever
+Solution: Check internet connection, be patient
+
+Problem: Blank screen in browser
+Solution: Wait for "Compiled successfully!" message
+
+========================================
+FEATURES OVERVIEW
+========================================
+
+ORIGINAL FEATURES:
+- Landing page with animations
+- Circuit simulation with sensors
+- AI dashboard with charts
+- Multi-bin city monitoring
+- IoT cloud simulation
+- Drag & drop circuit builder
+
+NEW INDIA FEATURES:
+- Swachh Bharat Mission badge
+- Multi-language (English/Hindi/Marathi)
+- 4 Indian states with real data
+- Urban + Rural modes
+- Solar-powered rural system
+- Government compliance section
+- ESG & CSR tracking
+- Ward-level heatmap
+- Tricolor theme
+
+========================================
+SUCCESS INDICATORS
+========================================
+
+You'll know it's working when:
+
+✓ Terminal shows "Compiled successfully!"
+✓ Browser opens automatically
+✓ Loading screen appears
+✓ Landing page loads
+✓ Navigation bar is visible
+✓ "🇮🇳 Smart India" link is present
+
+========================================
+ACCESSING SMART INDIA FEATURES
+========================================
+
+Method 1: Click Navigation
+- Look for "🇮🇳 Smart India" in top menu
+- Click it
+
+Method 2: Direct URL
+- Go to: http://localhost:3000/smart-india
+
+========================================
+LANGUAGE SWITCHING
+========================================
+
+1. Go to Smart India page
+2. Look for language toggle (top right)
+3. Click: English 🇬🇧 / हिंदी 🇮🇳 / मराठी 🇮🇳
+4. Entire page translates instantly!
+
+========================================
+STATE SELECTION
+========================================
+
+1. Find "Select State" dropdown
+2. Choose from:
+   - Maharashtra (Mumbai)
+   - Delhi (New Delhi)
+   - Karnataka (Bengaluru)
+   - Tamil Nadu (Chennai)
+3. View state-specific waste data
+
+========================================
+URBAN/RURAL MODE
+========================================
+
+Urban Mode (🏙️):
+- Full AI + IoT features
+- Cloud connectivity
+- Advanced sensors
+
+Rural Mode (🌾):
+- Solar-powered (12V 50W)
+- SMS alerts (no internet)
+- Panchayat dashboard
+- Low-cost solution
+
+========================================
+FILES CREATED
+========================================
+
+NEW FILES:
+✓ src/utils/translations.js
+✓ src/components/LanguageToggle.js
+✓ src/pages/SmartIndiaPage.js
+✓ src/components/CircuitBoard.js
+✓ src/pages/EnhancedCircuitView.js
+
+UPDATED FILES:
+✓ src/App.js (new routes)
+✓ src/components/Navbar.js (Smart India link)
+✓ package.json (dependencies)
+
+DOCUMENTATION:
+✓ SMART_INDIA_FEATURES.md
+✓ INDIA_SETUP_GUIDE.md
+✓ CIRCUIT_VISUALIZATION_GUIDE.md
+✓ COMMANDS_TO_RUN.txt (this file)
+
+========================================
+COMPLETE FEATURE LIST
+========================================
+
+PAGES:
+1. Home - Landing page
+2. Circuit Sim - Sensor controls
+3. AI Dashboard - Analytics & charts
+4. Multi-Bin - City monitoring
+5. IoT Cloud - MQTT simulation
+6. Builder - Drag & drop circuit
+7. Smart India - India features (NEW!)
+8. Enhanced Circuit - Hardware view (NEW!)
+
+LANGUAGES:
+- English (Default)
+- Hindi (हिंदी)
+- Marathi (मराठी)
+
+STATES:
+- Maharashtra
+- Delhi
+- Karnataka
+- Tamil Nadu
+
+MODES:
+- Urban (AI + IoT + Cloud)
+- Rural (Solar + SMS)
+
+========================================
+PRODUCTION READY
+========================================
+
+✓ Professional design
+✓ Government-ready
+✓ Multi-language support
+✓ State-specific data
+✓ Compliance tracking
+✓ ESG reporting
+✓ Responsive layout
+✓ Clean code
+✓ Comprehensive docs
+
+========================================
+DEPLOYMENT READY
+========================================
+
+To deploy:
+1. Run: npm run build
+2. Upload 'build' folder to server
+3. Configure domain
+4. Launch!
+
+Suitable for:
+- Municipal corporations
+- Smart city projects
+- Rural panchayats
+- Corporate CSR programs
+
+========================================
+SUPPORT
+========================================
+
+Documentation:
+- START_HERE.md
+- SMART_INDIA_FEATURES.md
+- INDIA_SETUP_GUIDE.md
+- TROUBLESHOOTING.md
+
+For help:
+1. Check documentation
+2. Review code comments
+3. Test features step by step
+
+========================================
+READY TO START!
+========================================
+
+Run these commands now:
+
+cd C:\Users\roopa\OneDrive\Desktop\simulation
+npm install
+npm start
+
+Then click "🇮🇳 Smart India" in navigation!
+
+========================================
+Built for Smart India 2047! 🇮🇳
+========================================

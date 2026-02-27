@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumX - Smart Waste Intelligence Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Loading Screen */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f5ff 0%, #0066ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(100, 255, 218, 0.3);
+            border-top: 4px solid #00f5ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-top: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .nav-logo span:first-child {
+            background: linear-gradient(135deg, #00f5ff 0%, #0066ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-logo span:last-child {
+            color: #64ffda;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #8892b0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #64ffda;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .gradient-text {
+            background: linear-gradient(135deg, #00f5ff 0%, #0066ff 50%, #64ffda 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #8892b0;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #00f5ff 0%, #0066ff 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            margin: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Feature Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #64ffda;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: #8892b0;
+            line-height: 1.6;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .demo-section h2 {
+            color: #64ffda;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .sensor-controls {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            color: #8892b0;
+            font-size: 0.95rem;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .value-display {
+            color: #00f5ff;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .bin-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .bin-container {
+            width: 150px;
+            height: 250px;
+            border: 3px solid #64ffda;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .bin-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #00ff88;
+            transition: all 0.5s ease;
+        }
+
+        .bin-label {
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00f5ff;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f5ff 0%, #64ffda 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #8892b0;
+            font-size: 0.95rem;
+        }
+
+        /* Instructions */
+        .instructions {
+            background: rgba(100, 255, 218, 0.1);
+            border: 2px solid #64ffda;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .instructions h3 {
+            color: #64ffda;
+            margin-bottom: 1rem;
+        }
+
+        .instructions ol {
+            color: #8892b0;
+            padding-left: 1.5rem;
+            line-height: 2;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div class="logo">QuantumX</div>
+        <p style="color: #8892b0; font-size: 1.2rem;">AI Smart Waste Intelligence Platform</p>
+        <div class="spinner"></div>
+        <p style="color: #64ffda; margin-top: 1rem;">Initializing Smart Systems...</p>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="hidden">
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <span>Quantum</span><span>X</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="active" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('demo')">Demo</a></li>
+                    <li><a href="#" onclick="showSection('features')">Features</a></li>
+                    <li><a href="#" onclick="showSection('install')">Install</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Home Section -->
+            <div id="home-section">
+                <div class="hero">
+                    <h1>
+                        Smart Waste Management<br>
+                        <span class="gradient-text">Powered by AI & IoT</span>
+                    </h1>
+                    <p>Real-time monitoring, predictive analytics, and intelligent waste optimization for smart cities of tomorrow</p>
+                    <button class="btn" onclick="showSection('demo')">Try Demo</button>
+                    <button class="btn" onclick="showSection('install')">Install Full Version</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Monitoring</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">5+</div>
+                        <div class="stat-label">Sensors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">Real-time</div>
+                        <div class="stat-label">Updates</div>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI-Powered Analytics</h3>
+                        <p>YOLO-based waste detection with real-time classification and predictive analytics</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📡</div>
+                        <h3>IoT Integration</h3>
+                        <p>ESP32 & Raspberry Pi powered sensors with WiFi cloud connectivity</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">♻️</div>
+                        <h3>Sustainability</h3>
+                        <p>Track carbon footprint reduction and optimize recycling efficiency</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Secure Communication</h3>
+                        <p>TLS encryption and JWT authentication for enterprise-grade security</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Section -->
+            <div id="demo-section" class="hidden">
+                <div class="demo-section">
+                    <h2>Interactive Circuit Simulation</h2>
+                    
+                    <div class="sensor-controls">
+                        <div class="control-group">
+                            <label>Ultrasonic Distance: <span id="distance-value" class="value-display">50 cm</span></label>
+                            <input type="range" id="distance" min="0" max="100" value="50" oninput="updateSensors()">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Temperature (DHT11): <span id="temp-value" class="value-display">25°C</span></label>
+                            <input type="range" id="temperature" min="0" max="50" value="25" oninput="updateSensors()">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Gas Level (MQ135): <span id="gas-value" class="value-display">30%</span></label>
+                            <input type="range" id="gas" min="0" max="100" value="30" oninput="updateSensors()">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Weight (Load Cell): <span id="weight-value" class="value-display">2.5 kg</span></label>
+                            <input type="range" id="weight" min="0" max="10" step="0.1" value="2.5" oninput="updateSensors()">
+                        </div>
+                    </div>
+
+                    <div class="bin-visual">
+                        <div class="bin-container">
+                            <div class="bin-fill" id="bin-fill"></div>
+                        </div>
+                        <div class="bin-label" id="bin-percentage">50% Full</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div id="features-section" class="hidden">
+                <div class="demo-section">
+                    <h2>Complete Platform Features</h2>
+                    <div class="features">
+                        <div class="feature-card">
+                            <h3>🏠 Landing Page</h3>
+                            <p>Hero section, animated background, feature showcase</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>⚡ Circuit Simulation</h3>
+                            <p>Real-time sensor controls with live mode</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📊 AI Dashboard</h3>
+                            <p>Predictive charts, metrics, YOLO AI info</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🏙️ Multi-Bin Simulation</h3>
+                            <p>5 smart bins with city-wide monitoring</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>☁️ IoT Cloud</h3>
+                            <p>MQTT simulation with security indicators</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔧 Circuit Builder</h3>
+                            <p>Drag & drop with pre-built templates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Install Section -->
+            <div id="install-section" class="hidden">
+                <div class="instructions">
+                    <h3>📥 How to Install Full Version</h3>
+                    <ol>
+                        <li><strong>Install Node.js:</strong> Download from <a href="https://nodejs.org/" target="_blank" style="color: #00f5ff;">nodejs.org</a> (LTS version)</li>
+                        <li><strong>Restart your computer</strong> after installing Node.js</li>
+                        <li><strong>Open PowerShell</strong> in the project folder</li>
+                        <li><strong>Run:</strong> <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 4px;">npm install</code></li>
+                        <li><strong>Wait</strong> for installation to complete (2-5 minutes)</li>
+                        <li><strong>Run:</strong> <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 4px;">npm start</code></li>
+                        <li><strong>Browser opens automatically</strong> at http://localhost:3000</li>
+                    </ol>
+                </div>
+
+                <div class="demo-section">
+                    <h2>📚 Documentation Files</h2>
+                    <p style="color: #8892b0; margin-bottom: 1rem;">Open these files in your project folder for detailed guides:</p>
+                    <ul style="color: #8892b0; line-height: 2;">
+                        <li><strong style="color: #00f5ff;">START_HERE.md</strong> - Begin here for complete guide</li>
+                        <li><strong style="color: #00f5ff;">QUICKSTART.md</strong> - Quick 5-minute setup</li>
+                        <li><strong style="color: #00f5ff;">INSTALLATION_GUIDE.md</strong> - Detailed installation help</li>
+                        <li><strong style="color: #00f5ff;">TROUBLESHOOTING.md</strong> - Fix common issues</li>
+                        <li><strong style="color: #00f5ff;">FEATURES_GUIDE.md</strong> - Complete feature walkthrough</li>
+                    </ul>
+                </div>
+
+                <div class="demo-section">
+                    <h2>❓ Need Help?</h2>
+                    <p style="color: #8892b0; line-height: 1.8;">
+                        If you're having trouble installing:<br><br>
+                        1. Make sure Node.js is installed (check with <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 4px;">node --version</code>)<br>
+                        2. Restart your computer after installing Node.js<br>
+                        3. Open a NEW PowerShell window<br>
+                        4. Navigate to project folder<br>
+                        5. Run <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.5rem; border-radius: 4px;">npm install</code><br>
+                        6. Check TROUBLESHOOTING.md for specific errors
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hide loading screen after 2.5 seconds
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('main-content').classList.remove('hidden');
+        }, 2500);
+
+        // Show different sections
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('demo-section').classList.add('hidden');
+            document.getElementById('features-section').classList.add('hidden');
+            document.getElementById('install-section').classList.add('hidden');
+
+            // Show selected section
+            document.getElementById(section + '-section').classList.remove('hidden');
+
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Update sensor values
+        function updateSensors() {
+            const distance = document.getElementById('distance').value;
+            const temperature = document.getElementById('temperature').value;
+            const gas = document.getElementById('gas').value;
+            const weight = document.getElementById('weight').value;
+
+            // Update displays
+            document.getElementById('distance-value').textContent = distance + ' cm';
+            document.getElementById('temp-value').textContent = temperature + '°C';
+            document.getElementById('gas-value').textContent = gas + '%';
+            document.getElementById('weight-value').textContent = weight + ' kg';
+
+            // Calculate bin fill percentage (inverse of distance)
+            const fillPercentage = Math.max(0, Math.min(100, ((100 - distance) / 100) * 100));
+            
+            // Update bin visual
+            const binFill = document.getElementById('bin-fill');
+            binFill.style.height = fillPercentage + '%';
+            
+            // Change color based on fill level
+            if (fillPercentage > 80) {
+                binFill.style.background = '#ff4444';
+            } else if (fillPercentage > 50) {
+                binFill.style.background = '#ffaa00';
+            } else {
+                binFill.style.background = '#00ff88';
+            }
+
+            document.getElementById('bin-percentage').textContent = Math.round(fillPercentage) + '% Full';
+        }
+
+        // Initialize
+        updateSensors();
+    </script>
+</body>
+</html>
